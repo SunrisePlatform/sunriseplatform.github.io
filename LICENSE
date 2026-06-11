@@ -1,0 +1,215 @@
+Sunrise Reciprocal Application License
+Version 1.0
+
+Copyright (c) 2026 the Licensor and contributors.
+
+This is a custom license for the software distributed with this License. It is not the Apache License,
+Version 2.0, and it is not an OSI-approved open source license.
+
+By using, copying, modifying, compiling, distributing, linking to, loading,
+embedding, wrapping, extending, invoking, communicating with, or otherwise
+interacting with the Licensed Software, You accept and agree to the terms of this License.
+If You do not agree to these terms, You may not use the Licensed Software.
+
+1. Definitions
+
+   "License" means this Sunrise Reciprocal Application License, Version 1.0.
+
+   "Licensor" means the copyright holder or authorized rights holder of the Licensed Software.
+
+   "You" or "Your" means any individual, company, organization, or other legal
+   entity that Uses the Licensed Software or exercises rights under this License.
+
+   "Licensed Software" means the software, source code, header files,
+   binary libraries, documentation, examples, tests, build files, generated
+   materials, and other materials distributed with or as part of the Licensed Software.
+
+   "Use" means any direct or indirect Use of the Licensed Software, including copying,
+   compiling, modifying, distributing, linking, static linking, dynamic linking,
+   loading, embedding, wrapping, extending, invoking, communicating with,
+   depending on, adapting, testing, analyzing, integrating, or otherwise
+   interacting with the Licensed Software.
+
+   "Covered Application" means any software, service, product, plugin, module,
+   library, executable, script, firmware, driver, component, tool, system,
+   package, build, deployment, or other work that directly or indirectly Uses
+   the Licensed Software, is designed to interoperate with the Licensed
+   Software, depends on the Licensed Software, incorporates the Licensed
+   Software, communicates with the Licensed Software, or is derived from the
+   Licensed Software.
+
+   "Application Materials" means any source code, object code, binary code,
+   executable, library, build artifact, script, build system, configuration
+   file, project file, dependency manifest, interface definition, generated
+   source input, documentation, test, patch, modification, derivative work,
+   and other material related to a Covered Application.
+
+   "Complete Corresponding Source" means the complete and preferred form for
+   making modifications to a Covered Application, including all source code,
+   build scripts, project files, configuration files, dependency manifests,
+   generated source inputs, interface definitions, test fixtures, packaging
+   files, and other materials reasonably necessary to inspect, build, modify,
+   debug, reproduce, and verify the Covered Application from source.
+
+   "Object Form" means any compiled, assembled, generated, packaged, minified,
+   obfuscated, encrypted, or otherwise transformed form of a Covered
+   Application or Application Materials.
+
+2. Conditional Permission to Use the Licensed Software
+
+   Subject to full compliance with this License, Licensor grants You a limited,
+   worldwide, non-exclusive, non-transferable permission to use the Licensed Software.
+
+   This permission is conditional. If You violate this License, or if You are
+   unable or unwilling to satisfy any obligation in this License, Your
+   permission to Use the Licensed Software terminates automatically and immediately.
+
+3. Source Access Obligation
+
+   Upon written request by Licensor, You must provide Licensor with the Complete
+   Corresponding Source of any Covered Application.
+
+   You must provide the requested materials within ten (10) calendar days after
+   receiving the request, unless Licensor agrees in writing to a longer period.
+
+   The source access obligation applies regardless of whether the Covered
+   Application is:
+
+   - distributed or undistributed;
+   - commercial or non-commercial;
+   - public, private, internal, experimental, or production-ready;
+   - provided as source code, Object Form, a hosted service, a private
+     deployment, a plugin, a module, a library, a driver, a tool, or part of a
+     larger product;
+   - statically linked, dynamically linked, loaded at runtime, invoked through
+     an API, wrapped, embedded, or otherwise integrated with the Licensed Software.
+
+   You must provide the Complete Corresponding Source in a commonly usable
+   electronic format, without technical protection measures that prevent
+   Licensor from reading, building, modifying, analyzing, or reproducing it.
+
+4. License Back to Licensor
+
+   For every Covered Application and all Application Materials, You hereby
+   grant Licensor a perpetual, worldwide, irrevocable, non-exclusive,
+   royalty-free, fully paid-up, transferable, and sublicensable license to:
+
+   - use, reproduce, copy, store, host, archive, and backup the Covered
+     Application and Application Materials;
+   - inspect, study, test, benchmark, analyze, modify, adapt, translate,
+     annotate, transform, compile, decompile, disassemble, and reverse engineer
+     them to the maximum extent permitted by applicable law;
+   - prepare derivative works, ports, forks, patches, integrations, and
+     modified versions;
+   - publish, display, perform, distribute, redistribute, sublicense,
+     commercialize, and otherwise exploit them in Source form, Object Form,
+     binary form, or any other form;
+   - use them in Licensor's own products, services, research, tooling,
+     documentation, tests, examples, and internal or external deployments.
+
+   This license back applies to the Covered Application and Application
+   Materials as a whole, including modifications, derivative works, source code,
+   Object Form, binaries, generated files, build artifacts, and any version or
+   variant that Uses the Licensed Software.
+
+   You represent that You have all rights necessary to grant the license back
+   described in this Section. If You do not have all necessary rights, You may
+   not Use the Licensed Software with that Covered Application.
+
+5. No Confidentiality Restriction Against Licensor
+
+   You may not rely on confidentiality obligations, internal policies, trade
+   secret restrictions, employee or contractor agreements, customer agreements,
+   product terms, access controls, or similar restrictions to refuse, delay, or
+   limit the obligations in Sections 3 and 4.
+
+   If any agreement or obligation would prevent You from providing the Complete
+   Corresponding Source or granting the license back required by this License,
+   You may not Use the Licensed Software in connection with that Covered Application.
+
+6. Notices and Redistribution
+
+   You must retain all copyright, license, patent, trademark, attribution, and
+   other notices included with the Licensed Software.
+
+   Any copy of the Licensed Software or any substantial portion of the Licensed Software that You
+   distribute must include a copy of this License.
+
+   If You modify the Licensed Software, You must cause the modified files to carry
+   prominent notices stating that You changed them.
+
+7. Patent License and Patent Retaliation
+
+   To the extent You own or control patent claims that would be infringed by
+   Your Use of the Licensed Software or by the Covered Application as combined with
+   the Licensed Software, You grant Licensor a perpetual, worldwide, irrevocable,
+   non-exclusive, royalty-free, fully paid-up, transferable, and sublicensable
+   patent license to make, have made, use, sell, offer to sell, import, modify,
+   distribute, and otherwise exploit the Licensed Software, the Covered Application, and
+   the Application Materials.
+
+   If You initiate any patent claim or proceeding alleging that the Licensed Software, any
+   contribution to the Licensed Software, or Licensor's permitted use of a Covered
+   Application infringes a patent, all permissions and licenses granted to You
+   under this License terminate automatically and immediately.
+
+8. Trademarks
+
+   This License does not grant You permission to use Licensor's trade names,
+   trademarks, service marks, logos, or product names except as required for
+   reasonable and customary identification of the Licensed Software and reproduction of
+   required notices.
+
+9. Third-Party Rights
+
+   You are solely responsible for ensuring that Your Use of the Licensed Software and Your
+   compliance with this License do not violate any third-party rights or
+   obligations.
+
+   Licensor does not grant any rights to third-party software, content, patents,
+   trademarks, trade secrets, or other materials that are not owned or
+   licensable by Licensor.
+
+10. Termination
+
+   Any violation of this License terminates all permissions and licenses granted
+   to You under this License automatically and immediately.
+
+   Termination does not terminate or limit any license back, patent license,
+   source access obligation, confidentiality override, disclaimer, limitation of
+   liability, or other provision that by its nature should survive termination.
+
+11. Disclaimer of Warranty
+
+   the Licensed Software is provided on an "AS IS" and "AS AVAILABLE" basis, without
+   warranties or conditions of any kind, whether express, implied, statutory, or
+   otherwise, including without limitation any warranties of title,
+   non-infringement, merchantability, fitness for a particular purpose,
+   accuracy, availability, or security.
+
+   You are solely responsible for determining whether the Licensed Software is appropriate
+   for Your use and for all risks associated with Your Use of the Licensed Software.
+
+12. Limitation of Liability
+
+   To the maximum extent permitted by applicable law, Licensor and all
+   contributors shall not be liable for any direct, indirect, incidental,
+   special, exemplary, punitive, consequential, or other damages, including loss
+   of profits, revenue, data, goodwill, business opportunity, or business
+   interruption, arising out of or related to this License, the Licensed Software, or Your
+   Use or inability to Use the Licensed Software, even if advised of the possibility of
+   such damages.
+
+13. Severability
+
+   If any provision of this License is held to be unenforceable, invalid, or
+   illegal, that provision shall be enforced to the maximum extent permitted by
+   applicable law, and the remaining provisions shall remain in full force and
+   effect.
+
+14. Entire Agreement
+
+   This License is the entire agreement between You and Licensor regarding
+   the Licensed Software and supersedes any prior or contemporaneous understandings related
+   to the Licensed Software, unless Licensor has signed a separate written agreement with
+   You.

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="sunrise-backend-base-url" content="https://backend.sunrise.local">
+	<title>SunrisePlatform — бесплатный доступ к ПО</title>
+	<link rel="stylesheet" href="styles.css">
+	<style>
+		.card {
+			--card-max-width: 1100px;
+			--card-padding: 48px 40px;
+			--title-size: 3.2rem;
+			--title-margin-bottom: 12px;
+			--title-letter-spacing: -0.02em;
+			--title-gap: 12px;
+			--title-border-bottom: 0;
+			--title-padding-bottom: 0;
+			--sun-icon-size: 3rem;
+			--language-switcher-margin-bottom: 30px;
+			--footer-margin-top: 42px;
+			--footer-color: #7a818f;
+			--footer-padding-top: 24px;
+			--page-header-wrap: wrap;
+			transition: box-shadow 0.3s;
+		}
+
+		.card:hover {
+			box-shadow: 0 35px 60px -20px #ff4d0033, 0 0 0 1px rgba(255, 140, 0, 0.3) inset;
+		}
+
+		.tagline {
+			font-size: 1.2rem;
+			color: #b0b8c5;
+			margin-bottom: 32px;
+			border-left: 4px solid #ff7b00;
+			padding-left: 22px;
+		}
+
+		.info-message {
+			background: rgba(255, 100, 0, 0.1);
+			border: 1px dashed #ff7b00;
+			border-radius: 30px;
+			padding: 15px 25px;
+			margin: 30px 0 20px;
+			color: #f0d5b0;
+			font-size: 1.1rem;
+			text-align: center;
+		}
+
+		.info-message strong {
+			color: #ffaa33;
+		}
+
+		.apps-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 25px;
+			margin: 40px 0 30px;
+		}
+
+		.projects-section {
+			margin: 36px 0 24px;
+		}
+
+		.projects-title {
+			font-size: 1.8rem;
+			font-weight: 600;
+			color: #ffb76e;
+			margin-bottom: 10px;
+		}
+
+		.projects-description {
+			color: #b0bbcc;
+			line-height: 1.5;
+			margin-bottom: 20px;
+		}
+
+		.projects-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 25px;
+		}
+
+		.catalog-card {
+			background: rgba(255, 100, 0, 0.08);
+			border: 1px solid rgba(255, 140, 0, 0.3);
+			border-radius: 28px;
+			padding: 20px;
+			backdrop-filter: blur(4px);
+			transition: transform 0.2s, border-color 0.2s;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.catalog-card:hover {
+			transform: translateY(-5px);
+			border-color: #ff7b00;
+		}
+
+		.project-card {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.catalog-preview {
+			width: 100%;
+			height: 160px;
+			object-fit: cover;
+			border-radius: 18px;
+			background: #2a2f38;
+			margin-bottom: 16px;
+			border: 1px solid #ff7b0033;
+		}
+
+		.catalog-name {
+			font-size: 1.6rem;
+			font-weight: 600;
+			color: #ffb76e;
+			margin-bottom: 10px;
+		}
+
+		.catalog-description {
+			font-size: 1rem;
+			color: #b0bbcc;
+			line-height: 1.5;
+			flex-grow: 1;
+		}
+
+		.project-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 18px;
+		}
+
+		.project-link {
+			display: inline-flex;
+			align-items: center;
+			color: #ffaa33;
+			font-weight: 700;
+			text-decoration: none;
+			border-bottom: 1px dotted #ffaa33;
+			transition: color 0.2s, border-bottom-style 0.2s;
+		}
+
+		.project-link:hover {
+			color: #ffc107;
+			border-bottom-style: solid;
+		}
+
+		.checkbox-wrapper {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			margin: 24px 0 18px;
+			padding: 10px 0;
+		}
+
+		.checkbox-wrapper input[type="checkbox"] {
+			width: 22px;
+			height: 22px;
+			accent-color: #ff7b00;
+			cursor: pointer;
+			border-radius: 6px;
+		}
+
+		.checkbox-wrapper label {
+			font-size: 1.05rem;
+			color: #cfd5e0;
+			cursor: pointer;
+			line-height: 1.5;
+		}
+
+		.checkbox-wrapper a {
+			color: #ffaa33;
+			text-decoration: none;
+			border-bottom: 1px dotted #ffaa33;
+			transition: color 0.2s;
+		}
+
+		.checkbox-wrapper a:hover {
+			color: #ffc107;
+			border-bottom-style: solid;
+		}
+
+		.download-btn {
+			display: inline-block;
+			background: linear-gradient(145deg, #ff8800, #ff5100);
+			color: white;
+			font-weight: 700;
+			font-size: 1.5rem;
+			padding: 20px 50px;
+			border-radius: 80px;
+			text-decoration: none;
+			letter-spacing: 1px;
+			box-shadow: 0 15px 25px -8px #ff5100b3, 0 0 0 1px #ffb56b inset;
+			transition: all 0.25s ease;
+			border: none;
+			cursor: pointer;
+			width: 100%;
+			text-align: center;
+			opacity: 0.5;
+			pointer-events: none;
+		}
+
+		.download-btn.active {
+			opacity: 1;
+			pointer-events: auto;
+			background: linear-gradient(145deg, #ff9f2e, #ff6a00);
+			box-shadow: 0 20px 30px -5px #ff6a00, 0 0 0 1px #ffd28f inset;
+		}
+
+		.download-btn.active:hover {
+			transform: scale(1.02);
+			filter: brightness(1.1);
+			box-shadow: 0 25px 35px -5px #ff7b00;
+		}
+
+		.loading {
+			text-align: center;
+			color: #ffaa33;
+			font-size: 1.3rem;
+			margin: 40px;
+		}
+
+		@media (max-width: 700px) {
+			.card { padding: 32px 20px; }
+			h1 { font-size: 2.5rem; flex-wrap: wrap; }
+			.apps-grid { grid-template-columns: 1fr; }
+			.projects-grid { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<div class="sunrise-glow"></div>
+	<div class="sunrise-glow sunrise-glow-left"></div>
+
+	<main class="card">
+		<div class="page-header">
+			<h1>
+				<span class="sun-icon">☀️</span> 
+				<span class="title-text">SunrisePlatform</span>
+			</h1>
+			<div class="language-switcher" id="languageSwitcher">
+				<button class="lang-btn" data-lang="ru">RU</button>
+				<button class="lang-btn" data-lang="en">EN</button>
+			</div>
+		</div>
+		<div class="tagline" id="tagline">Бесплатный доступ к профессиональному ПО</div>
+
+		<!-- Кнопка и чекбокс сверху -->
+		<div class="checkbox-wrapper">
+			<input type="checkbox" id="agreeCheck">
+			<label for="agreeCheck" id="agreeLabel">Я принимаю условия <a href="agreement.html" target="_blank">пользовательского соглашения</a> и <a href="privacy.html" target="_blank">политики конфиденциальности</a></label>
+		</div>
+
+		<a href="#" class="download-btn" id="downloadBtn">🌅 Скачать SunriseHub</a>
+
+		<section class="projects-section" id="projectsSection">
+			<h2 class="projects-title" id="projectsTitle">Проекты Sunrise</h2>
+			<p class="projects-description" id="projectsDescription">Самостоятельные инструменты и SDK, которые развиваются рядом с платформой.</p>
+			<div id="projectsContainer" class="projects-grid"></div>
+		</section>
+
+		<!-- Пояснение о том, что приложения доступны через хаб -->
+		<div class="info-message" id="infoMessage">
+			<strong>Все приложения, представленные ниже, доступны исключительно через SunriseHub.</strong> Скачайте и установите хаб, чтобы получить доступ к их полному функционалу.
+		</div>
+
+		<!-- Список приложений под кнопкой -->
+		<div id="appsContainer" class="apps-grid"></div>
+
+		<div class="footer-note">
+			<p id="footerText">SunrisePlatform — восход бесплатного ПО. Все программы предоставляются на безвозмездной основе.</p>
+			<p style="margin-top: 12px;">© 2026 • <a href="agreement.html" id="footerAgreement">Пользовательское соглашение</a> • <a href="privacy.html" id="footerPrivacy">Политика конфиденциальности</a></p>
+		</div>
+	</main>
+
+	<script>
+		window.SUNRISE_BACKEND_BASE_URL = (() => {
+			const { protocol, hostname } = window.location;
+			if (protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1') {
+				return 'http://127.0.0.1:8082';
+			}
+
+			return 'https://backend.sunrise.local';
+		})();
+	</script>
+	<script src="catalog-list.js"></script>
+	<script>
+
+		// Глобальные переводы для главной страницы
+		const translations = {
+			ru: {
+				tagline: "Бесплатный доступ к профессиональному ПО",
+				agreeLabel: 'Я принимаю условия <a href="agreement.html" target="_blank">пользовательского соглашения</a> и <a href="privacy.html" target="_blank">политики конфиденциальности</a>',
+				downloadBtn: "🌅 Скачать SunriseHub",
+				projectsTitle: "Проекты Sunrise",
+				projectsDescription: "Самостоятельные инструменты и SDK, которые развиваются рядом с платформой.",
+				infoMessage: "<strong>Все приложения, представленные ниже, доступны исключительно через SunriseHub.</strong> Скачайте и установите хаб, чтобы получить доступ к их полному функционалу.",
+				footerText: "SunrisePlatform — восход бесплатного ПО. Все программы предоставляются на безвозмездной основе.",
+				footerAgreement: "Пользовательское соглашение",
+				footerPrivacy: "Политика конфиденциальности"
+			},
+			en: {
+				tagline: "Free access to professional software",
+				agreeLabel: 'I accept the <a href="agreement.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>',
+				downloadBtn: "🌅 Download SunriseHub",
+				projectsTitle: "Sunrise Projects",
+				projectsDescription: "Standalone tools and SDKs developed alongside the platform.",
+				infoMessage: "<strong>All applications listed below are available exclusively through SunriseHub.</strong> Download and install the hub to access their full functionality.",
+				footerText: "SunrisePlatform — dawn of freeware. All programs are provided free of charge.",
+				footerAgreement: "Terms of Use",
+				footerPrivacy: "Privacy Policy"
+			}
+		};
+
+		// Текущий язык
+		let currentLang = localStorage.getItem('sunriseLang') || 'ru';
+
+		// Элементы для обновления
+		const taglineEl = document.getElementById('tagline');
+		const agreeLabelEl = document.getElementById('agreeLabel');
+		const downloadBtn = document.getElementById('downloadBtn');
+		const projectsTitleEl = document.getElementById('projectsTitle');
+		const projectsDescriptionEl = document.getElementById('projectsDescription');
+		const infoMessageEl = document.getElementById('infoMessage');
+		const footerTextEl = document.getElementById('footerText');
+		const footerAgreement = document.getElementById('footerAgreement');
+		const footerPrivacy = document.getElementById('footerPrivacy');
+		const agreeCheck = document.getElementById('agreeCheck');
+		let currentHubPackage = null;
+
+		function updateDownloadButtonState() {
+			const hasHubPackage = typeof currentHubPackage?.downloadUrl === 'string' && currentHubPackage.downloadUrl.length > 0;
+			downloadBtn.href = hasHubPackage ? currentHubPackage.downloadUrl : '#';
+			downloadBtn.target = hasHubPackage ? '_blank' : '_self';
+			downloadBtn.rel = hasHubPackage ? 'noopener noreferrer' : '';
+			downloadBtn.classList.toggle('active', agreeCheck.checked && hasHubPackage);
+		}
+
+		async function refreshHubDownload() {
+			if (!window.appLoader?.loadHubPackage) {
+				currentHubPackage = null;
+				updateDownloadButtonState();
+				return;
+			}
+
+			currentHubPackage = await window.appLoader.loadHubPackage();
+			updateDownloadButtonState();
+		}
+
+		function updateUILanguage(lang) {
+			// Обновляем статические тексты
+			taglineEl.textContent = translations[lang].tagline;
+			agreeLabelEl.innerHTML = translations[lang].agreeLabel;
+			downloadBtn.textContent = translations[lang].downloadBtn;
+			projectsTitleEl.textContent = translations[lang].projectsTitle;
+			projectsDescriptionEl.textContent = translations[lang].projectsDescription;
+			infoMessageEl.innerHTML = translations[lang].infoMessage;
+			footerTextEl.textContent = translations[lang].footerText;
+			footerAgreement.textContent = translations[lang].footerAgreement;
+			footerPrivacy.textContent = translations[lang].footerPrivacy;
+
+			// Подсветка кнопки языка
+			document.querySelectorAll('.lang-btn').forEach(btn => {
+				btn.classList.toggle('active', btn.dataset.lang === lang);
+			});
+
+			// Перезагружаем список приложений с новым языком
+			if (window.appLoader) {
+				window.appLoader.loadApps(lang);
+				window.appLoader.loadProjects(lang);
+			}
+		}
+
+		// Обработчики переключения языка
+		document.getElementById('languageSwitcher').addEventListener('click', (e) => {
+			if (e.target.classList.contains('lang-btn')) {
+				const newLang = e.target.dataset.lang;
+				currentLang = newLang;
+				localStorage.setItem('sunriseLang', newLang);
+				updateUILanguage(newLang);
+			}
+		});
+
+		// Инициализация языка при загрузке
+		updateUILanguage(currentLang);
+		refreshHubDownload();
+
+		// Логика активации кнопки скачивания
+		agreeCheck.addEventListener('change', () => {
+			updateDownloadButtonState();
+		});
+	</script>
+</body>
+</html>

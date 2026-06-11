@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<App>
+	<Info lang="ru">
+		<Description>SunriseChat — мессенджер для безопасного общения в экосистеме Sunrise.</Description>
+	</Info>
+	<Info lang="en">
+		<Description>SunriseChat is a messenger for secure communication in the Sunrise ecosystem.</Description>
+	</Info>
+	<Info>
+		<Name>SunriseChat</Name>
+		<Preview></Preview>
+	</Info>
+</App>

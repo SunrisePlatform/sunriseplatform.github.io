@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+	<Info lang="ru">
+		<Description>Windows-oriented C/C++ SDK для низкоуровневых проектов, CRT/NoCRT-сценариев и WinAPI/NT-compatible разработки.</Description>
+		<LinkText key="docs">Документация</LinkText>
+		<LinkText key="download">Скачать библиотеку</LinkText>
+	</Info>
+	<Info lang="en">
+		<Description>A Windows-oriented C/C++ SDK for low-level projects, CRT/NoCRT scenarios, and WinAPI/NT-compatible development.</Description>
+		<LinkText key="docs">Documentation</LinkText>
+		<LinkText key="download">Download library</LinkText>
+	</Info>
+	<Info>
+		<Name>SunriseLib</Name>
+		<Link key="docs" target="_blank">SunriseLib/documentation/</Link>
+		<Link key="download" target="_blank">https://github.com/SunrisePlatform/SunriseLib/releases</Link>
+		<Preview></Preview>
+	</Info>
+</Project>

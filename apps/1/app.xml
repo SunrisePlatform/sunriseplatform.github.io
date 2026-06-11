@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<App>
+	<Info lang="ru">
+		<Description>SunriseToDo — приложение для отслеживания задач, расписаний и планирования внутри экосистемы Sunrise.</Description>
+	</Info>
+	<Info lang="en">
+		<Description>SunriseToDo is an application for tracking tasks, schedules, and planning in the Sunrise ecosystem.</Description>
+	</Info>
+	<Info>
+		<Name>SunriseToDo</Name>
+		<Preview></Preview>
+	</Info>
+</App>
