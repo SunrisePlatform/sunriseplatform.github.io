@@ -90,6 +90,37 @@
 		return createPlaceholderPreview();
 	}
 
+	function createAppBrandPanel(item, messages) {
+		const panel = document.createElement('div');
+		panel.className = 'app-brand-panel';
+
+		const shell = document.createElement('div');
+		shell.className = 'app-icon-shell';
+
+		if (item.iconUrl) {
+			const img = document.createElement('img');
+			img.src = item.iconUrl;
+			img.alt = item.name || messages.unnamed;
+			img.className = 'app-icon';
+			img.onerror = () => {
+				img.replaceWith(createAppFallbackIcon());
+			};
+			shell.appendChild(img);
+		} else {
+			shell.appendChild(createAppFallbackIcon());
+		}
+
+		panel.appendChild(shell);
+		return panel;
+	}
+
+	function createAppFallbackIcon() {
+		const fallback = document.createElement('div');
+		fallback.className = 'app-icon-fallback';
+		fallback.textContent = '🌅';
+		return fallback;
+	}
+
 	function createPlaceholderPreview() {
 		const placeholder = document.createElement('div');
 		placeholder.className = 'catalog-preview';
@@ -118,8 +149,11 @@
 			apps.forEach(app => {
 				const card = document.createElement('div');
 				card.className = 'catalog-card app-card';
+				card.style.setProperty('--app-accent', app.themeAccentColor || '#ff9d3a');
+				card.style.setProperty('--app-surface', app.themeSurfaceColor || '#171411');
+				card.style.setProperty('--app-hero', app.themeHeroColor || '#362214');
 
-				card.appendChild(createPreview(app, messages));
+				card.appendChild(createAppBrandPanel(app, messages));
 
 				const nameEl = document.createElement('div');
 				nameEl.className = 'catalog-name app-name';
