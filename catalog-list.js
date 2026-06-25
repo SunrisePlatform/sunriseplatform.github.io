@@ -149,8 +149,8 @@
 			apps.forEach(app => {
 				const card = document.createElement('div');
 				card.className = 'catalog-card app-card';
-				card.style.setProperty('--app-accent', app.themeAccentColor || '#ff9d3a');
-				card.style.setProperty('--app-surface', app.themeSurfaceColor || '#171411');
+				card.style.setProperty('--app-accent', app.themeAccentColor || '#f6b331');
+				card.style.setProperty('--app-surface', app.themeSurfaceColor || '#181512');
 				card.style.setProperty('--app-hero', app.themeHeroColor || '#362214');
 
 				card.appendChild(createAppBrandPanel(app, messages));

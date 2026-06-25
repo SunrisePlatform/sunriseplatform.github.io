@@ -22,34 +22,29 @@
 			--footer-color: #7a818f;
 			--footer-padding-top: 24px;
 			--page-header-wrap: wrap;
-			transition: box-shadow 0.3s;
-		}
-
-		.card:hover {
-			box-shadow: 0 35px 60px -20px #ff4d0033, 0 0 0 1px rgba(255, 140, 0, 0.3) inset;
 		}
 
 		.tagline {
 			font-size: 1.2rem;
 			color: #b0b8c5;
 			margin-bottom: 32px;
-			border-left: 4px solid #ff7b00;
+			border-left: 4px solid var(--hub-accent);
 			padding-left: 22px;
 		}
 
 		.info-message {
-			background: rgba(255, 100, 0, 0.1);
-			border: 1px dashed #ff7b00;
+			background: rgba(244, 161, 0, 0.08);
+			border: 1px dashed rgba(246, 179, 49, 0.55);
 			border-radius: 30px;
 			padding: 15px 25px;
 			margin: 30px 0 20px;
-			color: #f0d5b0;
+			color: #efd8b0;
 			font-size: 1.1rem;
 			text-align: center;
 		}
 
 		.info-message strong {
-			color: #ffaa33;
+			color: var(--hub-link);
 		}
 
 		.apps-grid {
@@ -66,7 +61,7 @@
 		.projects-title {
 			font-size: 1.8rem;
 			font-weight: 600;
-			color: #ffb76e;
+			color: var(--hub-heading);
 			margin-bottom: 10px;
 		}
 
@@ -83,30 +78,30 @@
 		}
 
 		.catalog-card {
-			background: rgba(255, 100, 0, 0.08);
-			border: 1px solid rgba(255, 140, 0, 0.3);
+			background: rgba(244, 161, 0, 0.07);
+			border: 1px solid rgba(246, 179, 49, 0.26);
 			border-radius: 28px;
 			padding: 20px;
 			backdrop-filter: blur(4px);
-			transition: transform 0.2s, border-color 0.2s;
+			transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 			display: flex;
 			flex-direction: column;
 		}
 
 		.app-card {
 			background: var(--app-surface, #171411);
-			border-color: var(--app-accent, #ff7b00);
-			box-shadow: 0 18px 34px -26px var(--app-accent, #ff7b00);
+			border-color: var(--app-accent, var(--hub-accent));
+			box-shadow: 0 18px 34px -26px var(--app-accent, var(--hub-accent));
 		}
 
 		.catalog-card:hover {
 			transform: translateY(-5px);
-			border-color: #ff7b00;
+			border-color: var(--hub-accent-border);
 		}
 
 		.catalog-card.app-card:hover {
-			border-color: var(--app-accent, #ff7b00);
-			box-shadow: 0 26px 42px -24px var(--app-accent, #ff7b00);
+			border-color: var(--app-accent, var(--hub-accent));
+			box-shadow: 0 26px 42px -24px var(--app-accent, var(--hub-accent));
 		}
 
 		.project-card {
@@ -121,7 +116,7 @@
 			border-radius: 18px;
 			background: #2a2f38;
 			margin-bottom: 16px;
-			border: 1px solid #ff7b0033;
+			border: 1px solid rgba(246, 179, 49, 0.2);
 		}
 
 		.app-brand-panel {
@@ -134,7 +129,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			border: 1px solid var(--app-accent, #ff7b00);
+			border: 1px solid var(--app-accent, var(--hub-accent));
 		}
 
 		.app-icon-shell {
@@ -163,12 +158,12 @@
 		.catalog-name {
 			font-size: 1.6rem;
 			font-weight: 600;
-			color: #ffb76e;
+			color: var(--hub-heading);
 			margin-bottom: 10px;
 		}
 
 		.app-card .catalog-name {
-			color: var(--app-accent, #ffb76e);
+			color: var(--app-accent, var(--hub-heading));
 		}
 
 		.catalog-description {
@@ -188,16 +183,7 @@
 		.project-link {
 			display: inline-flex;
 			align-items: center;
-			color: #ffaa33;
 			font-weight: 700;
-			text-decoration: none;
-			border-bottom: 1px dotted #ffaa33;
-			transition: color 0.2s, border-bottom-style 0.2s;
-		}
-
-		.project-link:hover {
-			color: #ffc107;
-			border-bottom-style: solid;
 		}
 
 		.checkbox-wrapper {
@@ -211,7 +197,7 @@
 		.checkbox-wrapper input[type="checkbox"] {
 			width: 22px;
 			height: 22px;
-			accent-color: #ff7b00;
+			accent-color: var(--hub-accent);
 			cursor: pointer;
 			border-radius: 6px;
 		}
@@ -223,54 +209,50 @@
 			line-height: 1.5;
 		}
 
-		.checkbox-wrapper a {
-			color: #ffaa33;
-			text-decoration: none;
-			border-bottom: 1px dotted #ffaa33;
-			transition: color 0.2s;
-		}
-
-		.checkbox-wrapper a:hover {
-			color: #ffc107;
-			border-bottom-style: solid;
-		}
-
 		.download-btn {
 			display: inline-block;
-			background: linear-gradient(145deg, #ff8800, #ff5100);
-			color: white;
+			background: linear-gradient(145deg, var(--hub-button-start), var(--hub-button-end));
+			color: #fff8eb;
 			font-weight: 700;
 			font-size: 1.5rem;
 			padding: 20px 50px;
 			border-radius: 80px;
 			text-decoration: none;
 			letter-spacing: 1px;
-			box-shadow: 0 15px 25px -8px #ff5100b3, 0 0 0 1px #ffb56b inset;
-			transition: all 0.25s ease;
-			border: none;
+			box-shadow: 0 15px 25px -8px rgba(110, 78, 10, 0.65), 0 0 0 1px rgba(248, 214, 145, 0.36) inset;
+			transition: box-shadow 0.2s, color 0.2s, transform 0.2s, opacity 0.2s;
+			border: 1px solid var(--hub-button-border);
 			cursor: pointer;
 			width: 100%;
 			text-align: center;
 			opacity: 0.5;
 			pointer-events: none;
+			-webkit-tap-highlight-color: transparent;
 		}
 
 		.download-btn.active {
 			opacity: 1;
 			pointer-events: auto;
-			background: linear-gradient(145deg, #ff9f2e, #ff6a00);
-			box-shadow: 0 20px 30px -5px #ff6a00, 0 0 0 1px #ffd28f inset;
+			background: linear-gradient(145deg, var(--hub-button-start), var(--hub-button-end));
+			box-shadow: 0 20px 30px -5px rgba(244, 161, 0, 0.46), 0 0 0 1px rgba(255, 224, 155, 0.34) inset;
+			color: #fff8fb;
 		}
 
 		.download-btn.active:hover {
-			transform: scale(1.02);
-			filter: brightness(1.1);
-			box-shadow: 0 25px 35px -5px #ff7b00;
+			background: linear-gradient(145deg, var(--hub-button-hover-start), var(--hub-button-hover-end));
+			transform: translateY(-1px);
+			box-shadow: 0 25px 35px -5px rgba(244, 161, 0, 0.55), 0 0 0 1px rgba(255, 232, 179, 0.42) inset;
+		}
+
+		.download-btn.active:active {
+			background: linear-gradient(145deg, var(--hub-button-pressed-start), var(--hub-button-pressed-end));
+			transform: translateY(1px);
+			box-shadow: 0 12px 20px -8px rgba(110, 78, 10, 0.52), 0 0 0 1px rgba(255, 224, 155, 0.22) inset;
 		}
 
 		.loading {
 			text-align: center;
-			color: #ffaa33;
+			color: var(--hub-link);
 			font-size: 1.3rem;
 			margin: 40px;
 		}
@@ -308,12 +290,6 @@
 
 		<a href="#" class="download-btn" id="downloadBtn">🌅 Скачать SunriseHub</a>
 
-		<section class="projects-section" id="projectsSection">
-			<h2 class="projects-title" id="projectsTitle">Проекты Sunrise</h2>
-			<p class="projects-description" id="projectsDescription">Самостоятельные инструменты и SDK, которые развиваются рядом с платформой.</p>
-			<div id="projectsContainer" class="projects-grid"></div>
-		</section>
-
 		<!-- Пояснение о том, что приложения доступны через хаб -->
 		<div class="info-message" id="infoMessage">
 			<strong>Все приложения, представленные ниже, доступны исключительно через SunriseHub.</strong> Скачайте и установите хаб, чтобы получить доступ к их полному функционалу.
@@ -322,9 +298,15 @@
 		<!-- Список приложений под кнопкой -->
 		<div id="appsContainer" class="apps-grid"></div>
 
+		<section class="projects-section" id="projectsSection">
+			<h2 class="projects-title" id="projectsTitle">Проекты Sunrise</h2>
+			<p class="projects-description" id="projectsDescription">Самостоятельные инструменты и SDK, которые развиваются рядом с платформой.</p>
+			<div id="projectsContainer" class="projects-grid"></div>
+		</section>
+
 		<div class="footer-note">
 			<p id="footerText">SunrisePlatform — восход бесплатного ПО. Все программы предоставляются на безвозмездной основе.</p>
-			<p style="margin-top: 12px;">© 2026 • <a href="agreement.html" id="footerAgreement">Пользовательское соглашение</a> • <a href="privacy.html" id="footerPrivacy">Политика конфиденциальности</a></p>
+			<p class="footer-links">© 2026 • <a href="agreement.html" id="footerAgreement">Пользовательское соглашение</a> • <a href="privacy.html" id="footerPrivacy">Политика конфиденциальности</a></p>
 		</div>
 	</main>
 
