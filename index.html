@@ -3,7 +3,6 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="sunrise-backend-base-url" content="https://backend.sunrise.local">
 	<title>SunrisePlatform — бесплатный доступ к ПО</title>
 	<link rel="stylesheet" href="styles.css">
 	<style>
@@ -311,14 +310,7 @@
 	</main>
 
 	<script>
-		window.SUNRISE_BACKEND_BASE_URL = (() => {
-			const { protocol, hostname } = window.location;
-			if (protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1') {
-				return 'http://127.0.0.1:8082';
-			}
-
-			return 'https://backend.sunrise.local';
-		})();
+		window.SUNRISE_RUNTIME_CONFIG_URL = 'runtime-config.json';
 	</script>
 	<script src="catalog-list.js"></script>
 	<script>

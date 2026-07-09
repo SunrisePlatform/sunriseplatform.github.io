@@ -2,6 +2,10 @@
 (function() {
 	const appsContainer = document.getElementById('appsContainer');
 	const projectsContainer = document.getElementById('projectsContainer');
+	const runtimeConfigUrl = typeof window.SUNRISE_RUNTIME_CONFIG_URL === 'string'
+		? window.SUNRISE_RUNTIME_CONFIG_URL.trim()
+		: 'runtime-config.json';
+	let backendBaseUrlPromise = null;
 
 	const statusMessages = {
 		ru: {
@@ -28,27 +32,40 @@
 		}
 	};
 
-	function resolveBackendBaseUrl() {
-		const globalValue = typeof window.SUNRISE_BACKEND_BASE_URL === 'string' ? window.SUNRISE_BACKEND_BASE_URL.trim() : '';
-		if (globalValue) {
-			return globalValue.replace(/\/+$/, '');
-		}
-
-		const metaValue = document.querySelector('meta[name="sunrise-backend-base-url"]')?.content?.trim();
-		if (metaValue) {
-			return metaValue.replace(/\/+$/, '');
-		}
-
+	async function resolveBackendBaseUrl() {
 		const { protocol, hostname } = window.location;
 		if (protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1') {
 			return 'http://127.0.0.1:8082';
 		}
 
-		return 'https://backend.sunrise.local';
+		if (!backendBaseUrlPromise) {
+			backendBaseUrlPromise = loadBackendBaseUrlFromRuntimeConfig();
+		}
+
+		return await backendBaseUrlPromise;
+	}
+
+	async function loadBackendBaseUrlFromRuntimeConfig() {
+		try {
+			const response = await fetch(runtimeConfigUrl, { cache: 'no-cache' });
+			if (response.ok) {
+				const payload = await response.json();
+				const backendBaseUrl = typeof payload?.backendBaseUrl === 'string'
+					? payload.backendBaseUrl.trim()
+					: '';
+				if (backendBaseUrl) {
+					return backendBaseUrl.replace(/\/+$/, '');
+				}
+			}
+		} catch (error) {
+			console.warn('Error loading runtime config:', error);
+		}
+
+		return '';
 	}
 
 	async function fetchCatalogItems(kind, lang) {
-		const backendBaseUrl = resolveBackendBaseUrl();
+		const backendBaseUrl = await resolveBackendBaseUrl();
 		const response = await fetch(`${backendBaseUrl}/api/v1/${kind}?lang=${encodeURIComponent(lang)}`, {
 			cache: 'no-cache'
 		});
@@ -61,7 +78,7 @@
 	}
 
 	async function fetchLatestDistribution(slug) {
-		const backendBaseUrl = resolveBackendBaseUrl();
+		const backendBaseUrl = await resolveBackendBaseUrl();
 		const response = await fetch(`${backendBaseUrl}/api/v1/distributions/latest?slug=${encodeURIComponent(slug)}`, {
 			cache: 'no-cache'
 		});
