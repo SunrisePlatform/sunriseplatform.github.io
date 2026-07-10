@@ -1,11 +1,16 @@
 {
-  "defaultVersion": "0.01",
+  "defaultVersion": "0.02",
   "versionsDirectory": "versions",
   "versions": [
     {
       "id": "0.01",
       "title": "0.01",
       "file": "versions/0.01.xml"
+    },
+    {
+      "id": "0.02",
+      "title": "0.02",
+      "file": "versions/0.02.xml"
     }
   ]
 }
